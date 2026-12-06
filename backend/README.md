@@ -11,8 +11,8 @@ The frontend account forms use `COSMIC_API_URL` for the API base. Local developm
 
 ## Deployment configuration
 
-- Render: set `MONGODB_URI`, `ACCESS_TOKEN_SECRET`, `CORS_ORIGINS`, and `NODE_ENV`. `CORS_ORIGINS` is a comma-separated list of exact frontend origins; the service listens on Render's `PORT` at `0.0.0.0`.
+- Railway: set `MONGODB_URI`, `ACCESS_TOKEN_SECRET`, `CORS_ORIGINS`, and `NODE_ENV`. `CORS_ORIGINS` is a comma-separated list of exact frontend origins; the service listens on Railway's assigned `PORT` at `0.0.0.0`.
 - Vercel: keep the repository root as the project root so `vercel.json` can run the static build. Set `COSMIC_API_URL` to the deployed API base URL ending in `/api`; the build requires HTTPS and writes the value into the generated `dist/runtime-config.js` file.
-- MongoDB Atlas: create a database user, allow network access from the Render service, and use the Atlas connection string as Render's `MONGODB_URI`.
+- MongoDB Atlas: create a database user, allow network access from the Railway service, and use the Atlas connection string as Railway's `MONGODB_URI`.
 
 Passwords are stored as salted scrypt hashes. Account API routes require a signed seven-day bearer token.
